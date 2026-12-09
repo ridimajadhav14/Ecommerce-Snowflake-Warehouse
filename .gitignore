@@ -1,0 +1,22 @@
+# Virtual environment (rebuild with requirements.txt)
+.venv/
+
+# Secrets — never upload
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Mac system files
+.DS_Store
+
+# Raw data (downloaded from Kaggle — too large, and not ours to redistribute)
+data/raw/*
+!data/raw/.gitkeep
+
+# Local DuckDB files
+*.duckdb
