@@ -1,0 +1,27 @@
+snapshots:
+  - name: snap_customers
+    relation: ref('int_customers_current')
+    config:
+      schema: snapshots
+      unique_key: customer_unique_id
+      strategy: check
+      check_cols: ['zip_code_prefix', 'city', 'state']
+      dbt_valid_to_current: "to_date('9999-12-31')"
+
+  - name: snap_sellers
+    relation: ref('int_sellers_current')
+    config:
+      schema: snapshots
+      unique_key: seller_id
+      strategy: check
+      check_cols: ['zip_code_prefix', 'city', 'state']
+      dbt_valid_to_current: "to_date('9999-12-31')"
+
+  - name: snap_products
+    relation: ref('int_products_current')
+    config:
+      schema: snapshots
+      unique_key: product_id
+      strategy: check
+      check_cols: ['category_name_pt']
+      dbt_valid_to_current: "to_date('9999-12-31')"

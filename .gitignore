@@ -20,3 +20,8 @@ data/raw/*
 
 # Local DuckDB files
 *.duckdb
+# dbt working folders (rebuilt automatically)
+logs/
+olist_dbt/target/
+olist_dbt/logs/
+olist_dbt/dbt_packages/

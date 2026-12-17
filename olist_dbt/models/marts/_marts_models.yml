@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: "SCD2 customer dimension: one row per customer version"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - customer_unique_id
+              - valid_from
+    columns:
+      - name: customer_sk
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_seller
+    description: "SCD2 seller dimension: one row per seller version"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - seller_id
+              - valid_from
+    columns:
+      - name: seller_sk
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_product
+    description: "SCD2 product dimension with English category; missing categories = 'unknown'"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - product_id
+              - valid_from
+    columns:
+      - name: product_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: category_name_en
+        data_tests:
+          - not_null
+
+  - name: dim_date
+    description: "One row per calendar day, 2016-2018"
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
