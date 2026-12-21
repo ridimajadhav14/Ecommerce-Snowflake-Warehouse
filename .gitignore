@@ -25,3 +25,14 @@ logs/
 olist_dbt/target/
 olist_dbt/logs/
 olist_dbt/dbt_packages/
+
+# Terraform (state can contain sensitive details - never commit)
+terraform/.terraform/
+*.tfstate
+*.tfstate.*
+
+# Terraform values file (personal account details)
+terraform/terraform.tfvars
+
+# Saved Terraform plans
+*.tfplan
