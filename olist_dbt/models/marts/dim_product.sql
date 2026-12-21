@@ -20,7 +20,11 @@ select
     s.height_cm,
     s.width_cm,
     s.photos_qty,
-    s.dbt_valid_from                              as valid_from,
+    case
+        when row_number() over (partition by s.product_id order by s.dbt_valid_from) = 1
+        then cast('1900-01-01' as timestamp_ntz)
+        else s.dbt_valid_from
+    end                                           as valid_from,
     s.dbt_valid_to                                as valid_to,
     s.dbt_valid_to = to_date('9999-12-31')        as is_current
 from snap as s
