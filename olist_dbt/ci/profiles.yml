@@ -1,0 +1,15 @@
+# Used only by GitHub Actions CI (DBT_PROFILES_DIR=ci).
+# No secrets here: the account and key come from GitHub secrets.
+olist_dbt:
+  target: ci
+  outputs:
+    ci:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: CI_DBT_USER
+      role: CI_ROLE
+      warehouse: OLIST_WH
+      database: OLIST
+      schema: CI
+      private_key: "{{ env_var('SNOWFLAKE_CI_PRIVATE_KEY') }}"
+      threads: 4
