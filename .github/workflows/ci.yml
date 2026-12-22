@@ -1,0 +1,61 @@
+name: CI
+
+# When to run: on every pull request into main, or by clicking "Run workflow"
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  dbt:
+    name: dbt build (CI schema)
+    runs-on: ubuntu-latest
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_CI_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_CI_PRIVATE_KEY }}
+      DBT_PROFILES_DIR: ci
+    defaults:
+      run:
+        working-directory: olist_dbt
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dbt
+        run: pip install dbt-core==1.12.8 dbt-snowflake==1.12.6
+
+      - name: Install dbt packages
+        run: dbt deps
+
+      - name: Check the Snowflake login
+        run: dbt debug
+
+      - name: Build and test everything
+        run: dbt build
+
+  terraform:
+    name: Terraform format + validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Download the provider
+        run: terraform init -backend=false
+
+      - name: Check the code is valid
+        run: terraform validate
