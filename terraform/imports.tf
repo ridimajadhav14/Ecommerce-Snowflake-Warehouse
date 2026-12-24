@@ -1,4 +1,4 @@
-# ANALYST_WH was created by hand (Block 5b) and imported into Terraform (Day 5).
+# ANALYST_WH was created by hand and imported into Terraform (Day 5).
 import {
   to = snowflake_warehouse.analyst_wh
   id = "ANALYST_WH"

@@ -36,3 +36,6 @@ terraform/terraform.tfvars
 
 # Saved Terraform plans
 *.tfplan
+
+# Exported Parquet files: data, not code
+data/export/
