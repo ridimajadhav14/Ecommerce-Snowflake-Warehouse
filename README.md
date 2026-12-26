@@ -93,6 +93,7 @@ Each fact row links to the dimension version that was true **at the time of the 
 - Result: `PASS=96 WARN=2 ERROR=0`
 - Both warnings are known source-data issues, kept visible on purpose: 3 payments with an undefined type, and 1 order with no payment
 - Every load is reconciled: row counts match source files, and the DuckDB copy matches Snowflake table by table
+- `main` is protected: changes go through pull requests, and both CI checks must pass before merging
 
 CI catching a real data issue (an order with no payment) before it reached `main`:
 
@@ -126,15 +127,6 @@ CI catching a real data issue (an order with no payment) before it reached `main
    ```
 
 **Local copy (no Snowflake needed):** export the marts to Parquet with `sql/06_export_parquet.sql`, place the files in `data/export/`, then run `python src/build_duckdb.py` to build `data/olist.duckdb`.
-
----
-
-## What I'd improve next
-
-- A production target: dbt builds into a separate database with a dedicated transformer role, and analysts read only production tables
-- Compare actual delivery days against the operations team's targets by state
-- Slim CI: build and test only the models changed in a pull request
-- Branch protection so a failing check blocks the merge
 
 ---
 
